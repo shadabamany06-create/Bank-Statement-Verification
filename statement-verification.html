@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azizi Bank - Statement Verification</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fb; }
+    header { background: #002855; color: white; padding: 10px 20px; }
+    header .topbar { font-size: 12px; display: flex; justify-content: space-between; }
+    nav { background: #fff; padding: 10px 20px; border-bottom: 1px solid #ddd; }
+    nav ul { margin: 0; padding: 0; display: flex; list-style: none; flex-wrap: wrap; }
+    nav li { margin-right: 20px; }
+    nav a { text-decoration: none; color: #333; }
+    .container { max-width: 1000px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { color: #008080; margin-top: 0; }
+    .alert { background: #fff3cd; border: 1px solid #ffeeba; padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+    .details, .summary { display: flex; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; }
+    .card { flex: 1; margin: 0 10px; min-width: 300px; }
+    .transactions { margin-top: 20px; }
+    .transaction { border-bottom: 1px solid #eee; padding: 10px 0; }
+    footer { background: #002855; color: #fff; padding: 20px; margin-top: 40px; }
+    footer .links { display: flex; justify-content: space-between; font-size: 14px; flex-wrap: wrap; }
+    footer .links > div { margin: 10px; min-width: 200px; }
+    input, button { padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+    button { background: #008080; color: white; cursor: pointer; }
+    button:hover { background: #006666; }
+    @media (max-width: 768px) {
+      .details, .summary, footer .links { flex-direction: column; }
+      .card { margin: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <span>Zanbaq Square Main Road, Kabul, Afghanistan · customerservice@azizibank.af</span>
+    <span>پشتو | English | دری</span>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Products & Services</a></li>
+    <li><a href="#">Reports & Documents</a></li>
+    <li><a href="#">Branches</a></li>
+    <li><a href="#">24x7 Banking</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h1>Bank Statement Verification</h1>
+  <div style="margin-bottom: 15px;">
+    <input type="text" id="statementId" placeholder="Enter Statement ID" style="width: 60%;">
+    <button onclick="checkStatement()">Check Statement</button>
+  </div>
+
+  <div class="alert">
+    ⚠️ Please check the URL and verify authenticity of the statements from Azizi Bank's only domain <b>https://www.azizibank.af</b>
+  </div>
+
+  <div id="statementContent">
+    <!-- Statement content will be loaded here -->
+  </div>
+</div>
+
+<footer>
+  <p>Azizi Bank © 2006 - 2025. All rights reserved. Afghanistan</p>
+  <div class="links">
+    <div>
+      <p><b>Quick Links</b></p>
+      <p><a href="#">Bank's Profile</a> | <a href="#">Corporate Governance</a> | <a href="#">Disclaimer</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+    <div>
+      <p><b>Fees & Charges</b></p>
+      <p><a href="#">FATCA W-8BEN-E</a> | <a href="#">Wolfsberg CBDDQ</a></p>
+    </div>
+    <div>
+      <p><b>Explore</b></p>
+      <p>User Guides | Bank Guarantee Checklist</p>
+    </div>
+  </div>
+  <p>Phone: +93 (0) 701 80 15 15 (International) | 1515 (Domestic)</p>
+  <p>Email: customerservice@azizibank.af</p>
+  <p>Address: Zanbaq Square Main Road, Kabul, Afghanistan</p>
+</footer>
+
+<script>
+  // Function to get URL parameters
+  function getQueryParam(param) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+  }
+
+  // Function to check statement based on ID
+  function checkStatement() {
+    const statementId = document.getElementById('statementId').value;
+    if (statementId) {
+      // Update URL without reloading the page
+      window.history.replaceState({}, '', `${window.location.pathname}?id=${statementId}`);
+      loadStatement(statementId);
+    }
+  }
+
+  // Function to load statement content
+  function loadStatement(statementId) {
+    // In a real scenario, you would fetch this from a server
+    // For this example, we'll use the provided HTML content
+    
+    // This is a simplified version - you would customize this with your actual data
+    const statementData = {
+      "250105110234zm6": {
+        staSequence: "250105110234zm6",
+        generatedBy: "AZB3022",
+        generatedAt: "Jawzjan",
+        generatedDate: "2025-09-05 11:02:34",
+        accHolderName: "ROHULLAH AMANY",
+        accountNumber: "000301102538090",
+        accountType: "CA - SASAL",
+        currency: "AFN",
+        status: "ACTIVE (NORMAL)",
+        accountCIF: "1459830",
+        address: "JAWZJAN, CENTER, KHAIR KHANA, NEAR TO MALA QASAB MOSQUE, AFGHANISTAN",
+        openingBalance: "3,005.00 AFN",
+        totalMoneyIn: "426,366.86 AFN",
+        totalMoneyOut: "204,360.00 AFN",
+        closingBalance: "225,011.86 AFN",
+        numTransactions: "40",
+        statementPeriod: "01-JAN-2020 → 04-SEP-2025",
+        facilityLimit: "Not Applicable",
+        rateOfInterest: "Not Applicable",
+        transactions: [
+          { id: 1, date: "08-JAN-2020", description: "PAID TO ROHULLAH", amount: "-1,000.00 AFN", balance: "2,005.00 AFN", type: "withdrawal" },
+          { id: 2, date: "08-MAR-2020", description: "912100972-BALKH UNIVERSITY-SAL-5199271-54750=5144521(CF-404033)", amount: "+7,130.00 AFN", balance: "9,135.00 AFN", type: "deposit" },
+          // Add all 40 transactions here following the same pattern
+          { id: 40, date: "04-JAN-2025", description: "DEPOSIT BY SELF", amount: "+225,000.00 AFN", balance: "225,011.86 AFN", type: "deposit" }
+        ]
+      }
+      // You can add more statement IDs and their data here
+    };
+
+    const statement = statementData[statementId];
+    const contentDiv = document.getElementById('statementContent');
+    
+    if (statement) {
+      contentDiv.innerHTML = `
+        <h2>STATEMENT OF ACCOUNT</h2>
+        <div class="details">
+          <div class="card">
+            <p><b>STA Sequence:</b> ${statement.staSequence}</p>
+            <p><b>Generated by:</b> ${statement.generatedBy}</p>
+            <p><b>Generated at:</b> ${statement.generatedAt}</p>
+            <p><b>Generated Date:</b> ${statement.generatedDate}</p>
+          </div>
+          <div class="card">
+            <p><b>Acc. Holder Name:</b> ${statement.accHolderName}</p>
+            <p><b>Account Number:</b> ${statement.accountNumber}</p>
+            <p><b>Account Type:</b> ${statement.accountType}</p>
+            <p><b>Currency:</b> ${statement.currency}</p>
+            <p><b>Status:</b> ${statement.status}</p>
+            <p><b>Account CIF:</b> ${statement.accountCIF}</p>
+            <p><b>Address:</b> ${statement.address}</p>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="card">
+            <p><b>Opening Balance:</b> ${statement.openingBalance}</p>
+            <p><b>Total Money In:</b> ${statement.totalMoneyIn}</p>
+            <p><b>Total Money Out:</b> ${statement.totalMoneyOut}</p>
+          </div>
+          <div class="card">
+            <p><b>Closing Balance:</b> ${statement.closingBalance}</p>
+            <p><b>No. of Transactions:</b> ${statement.numTransactions}</p>
+            <p><b>Statement Period:</b> ${statement.statementPeriod}</p>
+            <p><b>Facility Limit:</b> ${statement.facilityLimit}</p>
+            <p><b>Rate of Interest:</b> ${statement.rateOfInterest}</p>
+          </div>
+        </div>
+
+        <div class="transactions">
+          <h3>Transactions</h3>
+          ${statement.transactions.map(transaction => `
+            <div class="transaction">
+              <p><b>TRN #${transaction.id} (${transaction.date})</b> — ${transaction.description}</p>
+              <p>${transaction.type === 'deposit' ? 'Deposit' : 'Withdraw'} of ${transaction.amount} | Balance: ${transaction.balance}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <h3>Ending Closing Balance: ${statement.closingBalance}</h3>
+        <p><b>Note:</b> Any discrepancies may kindly be brought to the notice of the bank within seven days.</p>
+      `;
+    } else {
+      contentDiv.innerHTML = `
+        <div class="alert">
+          Statement not found. Please check the Statement ID and try again.
+        </div>
+      `;
+    }
+  }
+
+  // Check if there's a statement ID in the URL on page load
+  window.onload = function() {
+    const statementId = getQueryParam('id');
+    if (statementId) {
+      document.getElementById('statementId').value = statementId;
+      loadStatement(statementId);
+    }
+  };
+</script>
+
+</body>
+</html>
